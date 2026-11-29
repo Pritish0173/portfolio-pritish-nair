@@ -9,7 +9,7 @@ export const profile = {
   title: "Full Stack Developer",
   currentRole: "Lead Front End Developer",
   company: "Techmojo Solutions",
-  location: "Kadapra, India",
+  location: "Kerala, India",
   // Set in .env.local (see .env.example). Email buttons are hidden while empty.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   phone: "+91 79870 86070",
