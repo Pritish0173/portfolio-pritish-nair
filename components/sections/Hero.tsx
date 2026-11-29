@@ -179,7 +179,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
             </span>
-            {profile.currentRole} at {profile.company}
+            {profile.currentRole}
           </motion.p>
 
           <motion.h1
