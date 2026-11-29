@@ -7,7 +7,6 @@ import portrait from "@/assets/profile.jpg";
 import { useAppReady } from "@/components/Providers";
 import { SectionLink } from "@/components/SectionLink";
 import { Icon } from "@/components/ui/Icons";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { profile } from "@/data/profile";
 
 const container: Variants = {
@@ -225,26 +224,21 @@ export function Hero() {
             variants={item}
             className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
           >
-            <Magnetic>
-              <SectionLink
-                to="experience"
-                className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-azure to-iris px-7 py-3.5 text-sm font-semibold shadow-lg shadow-iris/30"
-              >
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                View my work
-                <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
-              </SectionLink>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href={profile.resume}
-                download
-                className="glass group flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-colors hover:border-iris/60"
-              >
-                Download résumé
-                <Icon name="download" className="size-4 transition-transform group-hover:translate-y-0.5" />
-              </a>
-            </Magnetic>
+            <SectionLink
+              to="experience"
+              className="btn-flow group flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+            >
+              View my work
+              <Icon name="arrow" className="size-4 transition-transform duration-700 ease-out group-hover:translate-x-0.5" />
+            </SectionLink>
+            <a
+              href={profile.resume}
+              download
+              className="glass btn-ring group flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+            >
+              Download résumé
+              <Icon name="download" className="size-4 transition-transform duration-700 ease-out group-hover:translate-y-0.5" />
+            </a>
           </motion.div>
 
           <motion.ul

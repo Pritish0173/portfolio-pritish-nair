@@ -13,8 +13,8 @@ export function Footer() {
         </p>
         <SectionLink to="home" className="group flex items-center gap-2 transition-colors hover:text-white">
           Back to top
-          <span className="glass grid size-9 place-items-center rounded-full transition-transform group-hover:-translate-y-1">
-            <Icon name="up" className="size-4" />
+          <span className="glass btn-ring grid size-9 place-items-center rounded-full">
+            <Icon name="up" className="size-4 transition-transform duration-700 ease-out group-hover:-translate-y-0.5" />
           </span>
         </SectionLink>
       </div>

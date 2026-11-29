@@ -35,7 +35,7 @@ function CopyEmail() {
   return (
     <button
       type="button"
-      className="glass flex cursor-pointer items-center gap-2 overflow-hidden rounded-full px-5 py-3 text-sm font-medium transition-colors hover:border-iris/60"
+      className="glass btn-ring flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
       onClick={() =>
         navigator.clipboard.writeText(profile.email).then(
           () => setStatus("copied"),
@@ -92,15 +92,13 @@ function MessageForm() {
           className={`${field} resize-y`}
         />
       </label>
-      <motion.button
+      <button
         type="submit"
-        whileHover={{ scale: 1.015 }}
-        whileTap={{ scale: 0.98 }}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-azure to-iris py-3.5 text-sm font-semibold shadow-lg shadow-iris/25"
+        className="btn-flow group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold"
       >
         Compose email
-        <Icon name="arrow" className="size-4" />
-      </motion.button>
+        <Icon name="arrow" className="size-4 transition-transform duration-700 ease-out group-hover:translate-x-0.5" />
+      </button>
       <p className="text-center text-xs text-mist/70">Opens your email app with the message filled in.</p>
     </form>
   );
@@ -119,10 +117,10 @@ function LinkedInPanel() {
         href={profile.linkedin}
         target="_blank"
         rel="noreferrer"
-        className="mt-7 flex items-center gap-2 rounded-full bg-gradient-to-r from-azure to-iris px-7 py-3.5 text-sm font-semibold shadow-lg shadow-iris/25 transition-transform hover:scale-105"
+        className="btn-flow group mt-7 flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
       >
         Message on LinkedIn
-        <Icon name="arrow" className="size-4" />
+        <Icon name="arrow" className="size-4 transition-transform duration-700 ease-out group-hover:translate-x-0.5" />
       </a>
     </div>
   );
@@ -148,7 +146,7 @@ export default function Contact() {
                 className="block"
               >
                 <SpotlightCard className="group flex items-center gap-4 p-5">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-azure/25 to-iris/25 text-azure transition-transform group-hover:scale-110">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-azure/25 to-iris/25 text-azure">
                     <Icon name={channel.icon} />
                   </span>
                   <span className="min-w-0 flex-1">

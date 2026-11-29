@@ -68,7 +68,6 @@ export default function Skills() {
                       key={skill}
                       data-reveal
                       variants={{ hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1 } }}
-                      whileHover={{ y: -3 }}
                       className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-mist transition-colors hover:border-azure/60 hover:text-white"
                     >
                       {skill}

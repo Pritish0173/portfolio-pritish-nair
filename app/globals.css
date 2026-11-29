@@ -49,6 +49,17 @@
   to { transform: translate3d(-14vw, -10vh, 0); }
 }
 
+/* Registered so the angle of the button ring can be animated. */
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ring-orbit {
+  to { --ring-angle: 360deg; }
+}
+
 @layer base {
   html {
     background: var(--color-ink);
@@ -103,6 +114,87 @@
     background: linear-gradient(100deg, rgb(255 255 255 / 0.03) 30%, rgb(139 108 255 / 0.12) 50%, rgb(255 255 255 / 0.03) 70%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Filled button: on hover the colours flow across, a soft light glides over
+     once and the glow deepens. */
+  .btn-flow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: linear-gradient(100deg, var(--color-azure), var(--color-iris) 40%, var(--color-orchid) 70%, var(--color-iris));
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    box-shadow: 0 8px 22px -8px rgb(139 108 255 / 0.4);
+    transition:
+      background-position 1.4s cubic-bezier(0.33, 1, 0.68, 1),
+      box-shadow 0.8s ease,
+      scale 0.3s ease;
+  }
+  .btn-flow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 25%, rgb(255 255 255 / 0.14) 50%, transparent 75%);
+    translate: -100% 0;
+  }
+  .btn-flow:hover,
+  .btn-flow:focus-visible {
+    background-position: 100% 50%;
+    box-shadow: 0 10px 30px -6px rgb(139 108 255 / 0.55);
+  }
+  /* The transition lives on hover only, so the light never sweeps backwards. */
+  .btn-flow:hover::after,
+  .btn-flow:focus-visible::after {
+    translate: 100% 0;
+    transition: translate 1.6s ease-in-out;
+  }
+
+  /* Outline button: on hover a thin streak of light circles the border. */
+  .btn-ring {
+    position: relative;
+    transition:
+      box-shadow 0.8s ease,
+      scale 0.3s ease;
+  }
+  .btn-ring::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    background: conic-gradient(
+      from var(--ring-angle),
+      rgb(139 108 255 / 0.35),
+      rgb(139 108 255 / 0.35) 55%,
+      var(--color-azure) 75%,
+      var(--color-orchid) 88%,
+      rgb(139 108 255 / 0.35)
+    );
+    /* Keep only the 1px edge. */
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ring-orbit 6s linear infinite paused;
+  }
+  .btn-ring:hover,
+  .btn-ring:focus-visible,
+  .group:hover > .btn-ring {
+    box-shadow: 0 8px 28px -10px rgb(139 108 255 / 0.4);
+  }
+  .btn-ring:hover::before,
+  .btn-ring:focus-visible::before,
+  .group:hover > .btn-ring::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  .btn-flow:active,
+  .btn-ring:active {
+    scale: 0.985;
   }
 
   /* Page background (components/background/Background.tsx) */
