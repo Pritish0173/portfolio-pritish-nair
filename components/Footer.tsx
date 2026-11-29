@@ -1,0 +1,23 @@
+"use client";
+
+import { SectionLink } from "@/components/SectionLink";
+import { Icon } from "@/components/ui/Icons";
+import { profile } from "@/data/profile";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 py-8 text-sm text-mist sm:flex-row">
+        <p>
+          © {new Date().getFullYear()} {profile.name}. Built with Next.js &amp; Motion.
+        </p>
+        <SectionLink to="home" className="group flex items-center gap-2 transition-colors hover:text-white">
+          Back to top
+          <span className="glass grid size-9 place-items-center rounded-full transition-transform group-hover:-translate-y-1">
+            <Icon name="up" className="size-4" />
+          </span>
+        </SectionLink>
+      </div>
+    </footer>
+  );
+}
