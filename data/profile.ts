@@ -14,7 +14,8 @@ export const profile = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   phone: "+91 79870 86070",
   linkedin: "https://www.linkedin.com/in/pritish-nair-80ba63109",
-  resume: "/Pritish_Nair_Resume.pdf",
+  // Plain links to files in public/ need the base path added by hand.
+  resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Pritish_Nair_Resume.pdf`,
   description:
     "Full Stack Developer with 4+ years of experience building scalable web applications with React, Next.js, TypeScript and Node.js.",
   intro:

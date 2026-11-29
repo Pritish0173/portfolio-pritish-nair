@@ -18,13 +18,14 @@ const instrument = Instrument_Serif({
 const title = `${profile.name} — ${profile.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // Origin only: Next.js already adds the base path to generated asset links.
+  metadataBase: new URL(new URL(siteUrl).origin),
   title,
   description: profile.description,
   keywords: [profile.name, "Full Stack Developer", "React", "Next.js", "TypeScript", "Node.js", "Front End Developer"],
   authors: [{ name: profile.name, url: profile.linkedin }],
-  alternates: { canonical: "/" },
-  openGraph: { title, description: profile.description, url: "/", siteName: profile.name, type: "website" },
+  alternates: { canonical: `${siteUrl}/` },
+  openGraph: { title, description: profile.description, url: `${siteUrl}/`, siteName: profile.name, type: "website" },
   twitter: { card: "summary_large_image", title, description: profile.description },
 };
 

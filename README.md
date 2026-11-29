@@ -32,6 +32,21 @@ Your phone number appears on the site (`data/profile.ts`), and the résumé PDF
 contains your phone number and email address. Remove or replace them if you'd
 rather not publish them.
 
+## Deploy to GitHub Pages
+
+Every push to `main` builds a static copy of the site and publishes it
+(`.github/workflows/deploy.yml`).
+
+1. In the repository, open **Settings → Pages** and set **Source** to
+   **GitHub Actions**.
+2. Optional, to show the email buttons: under **Settings → Secrets and variables
+   → Actions → Variables**, add `NEXT_PUBLIC_CONTACT_EMAIL`.
+3. Push to `main`, or open **Actions → Deploy to GitHub Pages → Run workflow**.
+
+The address is `https://<username>.github.io/<repository>/`. The workflow reads
+it from the Pages settings, so a renamed repository or custom domain needs no
+code change.
+
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repository.
