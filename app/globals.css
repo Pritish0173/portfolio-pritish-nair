@@ -6,25 +6,19 @@
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
-  --color-ink: #050814;
-  --color-panel: #0b1022;
+  --color-ink: #05060b;
+  --color-panel: #0c0f1a;
   --color-mist: #a3aecb;
   --color-azure: #3b9bff;
   --color-iris: #8b6cff;
   --color-orchid: #c77dff;
 
-  --animate-aurora: aurora 18s ease-in-out infinite alternate;
   --animate-spin-slow: spin 9s linear infinite;
   --animate-marquee: marquee 38s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-gradient: gradient-pan 6s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
 
-  @keyframes aurora {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(8vw, 6vh, 0) scale(1.18); }
-    100% { transform: translate3d(-6vw, -4vh, 0) scale(0.94); }
-  }
   @keyframes marquee {
     to { transform: translateX(-50%); }
   }
@@ -46,8 +40,13 @@
   to { background-position: -200% 0; }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
+@keyframes backdrop-breathe {
+  from { opacity: 0.65; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes backdrop-drift {
+  to { transform: translate3d(-14vw, -10vh, 0); }
 }
 
 @layer base {
@@ -106,12 +105,51 @@
     animation: shimmer 1.6s linear infinite;
   }
 
-  .grid-backdrop {
-    background-image:
-      linear-gradient(rgb(130 150 220 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(130 150 220 / 0.07) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 10%, transparent 75%);
+  /* Page background (components/background/Background.tsx) */
+  .backdrop {
+    background: linear-gradient(180deg, #080a15 0%, var(--color-ink) 50%, #030408 100%);
+  }
+  .backdrop > * {
+    position: absolute;
+  }
+  .backdrop-beam {
+    top: -50vh;
+    left: 50%;
+    width: max(130vw, 720px);
+    height: 100vh;
+    translate: -50% 0;
+    background: radial-gradient(closest-side, rgb(88 108 230 / 0.24), rgb(88 108 230 / 0.08) 55%, transparent);
+    animation: backdrop-breathe 14s ease-in-out infinite alternate;
+  }
+  .backdrop-glow {
+    right: -35vmax;
+    bottom: -40vmax;
+    width: 85vmax;
+    height: 85vmax;
+    background: radial-gradient(closest-side, rgb(128 90 214 / 0.16), transparent);
+    animation: backdrop-drift 32s ease-in-out infinite alternate;
+  }
+  /* The top edge of a very large circle, fading out towards both sides. */
+  .backdrop-horizon {
+    top: 84%;
+    left: 50%;
+    width: max(180vw, 1400px);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    border-top: 1px solid rgb(160 175 255 / 0.22);
+    box-shadow: inset 0 40px 90px -50px rgb(104 118 255 / 0.3);
+    mask-image: linear-gradient(90deg, transparent 24%, #000 50%, transparent 76%);
+  }
+  .backdrop-vignette {
+    inset: 0;
+    background: radial-gradient(ellipse 110% 90% at 50% 35%, transparent 50%, rgb(0 0 0 / 0.5));
+  }
+  /* Static film grain adds texture and hides gradient banding. */
+  .backdrop-grain {
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .marquee-mask {

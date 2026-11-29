@@ -1,5 +1,4 @@
 import { Background } from "@/components/background/Background";
-import { CursorGlow } from "@/components/CursorGlow";
 import { Footer } from "@/components/Footer";
 import { LazySection } from "@/components/LazySection";
 import { Navbar } from "@/components/Navbar";
@@ -17,7 +16,6 @@ export default function Home() {
         Skip to content
       </a>
       <Background />
-      <CursorGlow />
       <ScrollProgress />
       <Navbar />
 
